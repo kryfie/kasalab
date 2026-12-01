@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (2.0)
+# KASA LAB — Akademia Kasjera (2.1)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -99,3 +99,8 @@ Hasło minimum 10 znaków. Zalecane długie losowe hasło. Po 5 nieudanych prób
 - MENU na klawiaturze kasy, operacje wybierane strzałkami, zatwierdzane SUMA, powrót C.
 - Na telefonie wszystkie etapy zaczynają się w widoku kasy.
 - Zachowano skróty w panelu paragonu i operacji oraz postępy.
+
+## 2.1 — NIP na klawiaturze
+- Wpisz 10 cyfr i naciśnij NIP, albo naciśnij NIP przed wpisywaniem.
+- Poziom 36 ma dodatkowy etap korekty błędnego NIP na otwartym paragonie.
+- Nadal 50 poziomów i 150 gwiazdek; zachowano numerację i postępy.
