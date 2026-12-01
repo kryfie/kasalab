@@ -60,3 +60,55 @@ header{background:#29392e;border-bottom:3px solid #b88d61;box-shadow:none}.brand
 .hero{background:#e5dfd1;color:#2e382c;border:1px solid #bcb4a5;border-radius:6px;box-shadow:0 3px 0 #c6b8a6;position:relative;overflow:hidden}.hero h1{font-family:Georgia,'Times New Roman',serif;color:#28372b;font-weight:700;letter-spacing:-.045em}.hero h1 em{color:#48694e;font-style:italic}.hero p{color:#535a4f}.hero .eyebrow{color:#52634b}.hero .primary{background:#365d48;color:#fffdf7;border-radius:5px}.hero .primary:hover{background:#254b35}.hero-graphic{position:relative;isolation:isolate}.shop-sign{position:absolute;top:-25px;right:4%;z-index:4;background:#344d3a;color:#fff8e6;border:5px solid #aa8055;box-shadow:0 2px 3px #43322155;padding:9px 22px;text-align:center;font-family:Georgia,serif;font-size:1.55rem;font-weight:bold;transform:rotate(2deg)}.shop-sign span{display:block;font:10px Verdana,sans-serif;letter-spacing:.07em;margin-top:3px}.wood-counter{position:absolute;left:-15px;right:-48px;bottom:-24px;height:68px;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 15px,#73451f45 15px 16px,transparent 16px 27px),repeating-linear-gradient(3deg,#c59a6b 0 12px,#b88a5b 12px 14px,#cba477 14px 28px);border-top:5px solid #dfb28a;border-bottom:12px solid #9a6c45;box-shadow:0 8px 0 #765236}.pos-illustration{box-shadow:4px 8px 0 #3c382b66}.paper-illustration{background:#fffaf0;color:#3b4036}
 .section-title h2,.chapter h3,.mission h1,.result-card h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.025em}.chapter,.mission,.panel,.result-card{background:#fffdf7;border-color:#d6cdbd;border-radius:7px;box-shadow:0 2px 0 #d9d0c0}.chapter-no,.mission-badge{background:#e5eadc;color:#36533d;border-radius:4px}.level{border-radius:5px;background:#f8f5ee;border-color:#d7cdbb}.level.passed{background:#e6eddf;border-color:#b0bba6}.level.locked{background:#efebe3;color:#7c7b72}.active-level{border-color:#45674c!important}.primary{background:#365d48;border-radius:5px;color:#fff}.secondary{border-radius:5px}.speech{background:#f5f0e5;border-color:#d9cebb;border-radius:7px}.speech:before{border-color:#d9cebb}.manager-dialogue .speech{background:#e7eddf}.register-workstation{padding:14px 14px 23px;border:1px solid #a87b50;border-bottom:9px solid #94643e;border-radius:6px;background:repeating-linear-gradient(0deg,transparent 0 30px,#784b292b 30px 32px),repeating-linear-gradient(2deg,#c9a175 0 17px,#c19a70 17px 19px,#d0aa81 19px 33px);box-shadow:0 3px 0 #785235}.register-shell{border-radius:9px}.codebook .codes th{background:#e8e4d7;color:#515e4d}.display{background:#344f3c}.footer-links a{text-decoration:none}.footer-links a:hover{text-decoration:underline}.privacy{line-height:1.65}.privacy h2{font-family:Georgia,serif;margin:26px 0 8px;font-size:1.35rem}.privacy p{margin:0 0 14px}.privacy a{color:#315d46}.privacy .secondary{display:inline-block;margin-top:12px}
 @media(max-width:780px){.register-workstation{padding:10px 10px 18px}.hero{padding:22px 18px}.hero h1{font-size:2.5rem}.hero-graphic{display:none}.footer-links{gap:10px}}
+
+/* 1.5: mobile work modes; the original register buttons remain unchanged. */
+.mobile-tabs{display:none}
+.register-instruction{color:#f3eee1;background:#ffffff0b;border-left:3px solid #e4c078;padding:8px 10px;margin:0 0 10px;font-size:.79rem;line-height:1.35}
+@media(max-width:780px){
+ .game{padding:10px 10px 20px;max-width:100%;overflow-x:clip}
+ .game .crumb{margin:0 0 8px;font-size:.74rem;gap:6px}
+ .game .mission{padding:9px;gap:6px;grid-template-columns:45px minmax(0,1fr)}
+ .game .mission-badge{min-width:45px;min-height:54px;padding:4px}
+ .game .mission-badge b{font-size:1.45rem}
+ .game .mission-badge small,.game .mission-badge span{font-size:.57rem}
+ .game .mission-text h1{font-size:1.2rem;margin-bottom:4px}
+ .game .mission-dialogue{margin-left:-51px;margin-top:8px;gap:8px}
+ .game .speaker{width:53px}.game .speaker-avatar{width:38px;height:38px}
+ .game .speech{padding:7px 8px}.game .speech p{font-size:.86rem}
+ .game .mission-actions .secondary,.game .mission-actions .text-btn{font-size:.76rem;padding:5px 8px;min-height:32px}
+ .mobile-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0 6px;position:sticky;top:64px;z-index:4;background:#eeeae2;padding:4px 0}
+ .mobile-tabs button{font-size:.8rem;font-weight:700;min-height:44px;background:#fffdf7;border:1px solid #bcb4a5;border-radius:4px;padding:4px 2px;color:#314b39;touch-action:manipulation}
+ .mobile-tabs button[aria-pressed="true"]{background:#365d48;color:white;border-color:#365d48}
+ .game .register-workstation{display:block;padding:7px 7px 12px;width:100%;min-width:0;margin:0}
+ .game .register-workstation>section{display:none;min-width:0;width:100%}
+ .game[data-mobile-view="register"] .register-shell,.game[data-mobile-view="codes"] .codebook,.game[data-mobile-view="receipt"] .checkout{display:block}
+ .game[data-mobile-view="operations"] .register-workstation{display:none}
+ .game .operations{display:none}
+ .game[data-mobile-view="operations"] .operations{display:block;margin-top:0}
+ .game .register-shell{padding:9px;box-shadow:none}
+ .game .register-brand{margin-bottom:6px;font-size:.72rem}
+ .game .register-instruction{font-size:.77rem;padding:5px 7px;margin-bottom:6px}
+ .game .register-lcd{min-height:0;padding:7px;border-width:3px}
+ .game .lcd-digits{margin-top:3px;min-height:28px;font-size:1.5rem}
+ .game .lcd-status{min-height:17px;font-size:.65rem}
+ .game .lcd-bottom{padding-top:5px}
+ .game .register-keys{gap:5px;margin:8px 0 7px}
+ .game .register-key{min-height:44px;border-radius:5px;font-size:1.2rem;box-shadow:0 2px 0 #829297}
+ .game .register-key.key-function,.game .register-key.key-danger{font-size:.68rem}
+ .game .register-key.key-plu,.game .register-key.key-total{font-size:.86rem}
+ .game .register-bottom{margin:4px 0 6px}
+ .game .register-guide{font-size:.76rem;padding-top:6px}
+ .game .codebook-list{max-height:60vh}
+ .game .codes td,.game .codes td b{font-size:.86rem}
+ .game .filters input{font-size:16px}
+ .game .checkout{position:static}
+ .game .step-track{overflow-x:auto;max-width:100%}
+ .dialog-body input,.dialog-body select,.dialog-body textarea{font-size:16px}
+}
+@media(max-width:780px){
+ body:has(.game) header{min-height:54px;padding-top:6px;padding-bottom:6px}
+ .game .mission{margin-bottom:0}
+ .game .mobile-tabs{margin-top:4px;top:54px}
+ .game .register-workstation{padding-top:5px}
+ .game .register-shell{padding-top:7px}
+}

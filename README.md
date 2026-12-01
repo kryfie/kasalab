@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (1.4)
+# KASA LAB — Akademia Kasjera (1.5)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -74,3 +74,6 @@ Stosuj aktualne przepisy, instrukcje urządzenia i procedury pracodawcy.
 - Przed publikacją zweryfikuj dane kontaktowe, podstawę prawną i okres retencji w public/prywatnosc.html, ustawienia analityki/cookies Cloudflare, umowę DPA oraz regionalizację/transfery danych. Formularz kontaktowy jest podanym kanałem kontaktu administratora; można dodać dedykowany e-mail.
 - Włączono czyszczenie rekordów starszych niż 12 miesięcy przy poprawnym zgłoszeniu lub otwarciu skrzynki. Jeśli nikt nie używa formularza ani panelu, czyszczenie nie nastąpi automatycznie. Aby wymusić codzienne sprzątanie: utwórz osobny Cloudflare Worker, wklej maintenance/cleanup.js, powiąż tę samą bazę D1 pod FEEDBACK_DB, dodaj Cron Trigger `0 3 * * *` (UTC). Paczka Pages nie uruchamia tego Workera samodzielnie.
 - Nie zmieniaj domeny ani localStorage. Nie usuwaj istniejącej bazy.
+
+## 1.5 — Telefon
+Na telefonie cztery widoki: Kasa, Kody PLU, Paragon i Operacje. Wpisz kod i zatwierdź przyciskiem PLU na ekranie. Klawiatura fizyczna jest opcjonalna. Widok komputera pozostaje trójkolumnowy.

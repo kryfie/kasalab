@@ -12,7 +12,7 @@ const S=(items,method='card',opts={})=>({type:'sale',items,method,...opts});
 const A=(type,opts={})=>({type,...opts});
 const L=(title,customer,steps,tip,lesson)=>({title,customer,steps,tip,lesson});
 const LEVELS=[
-L('Pierwszy paragon','Dzień dobry! Poproszę jeden chleb pszenny. Płacę kartą.',[S({'101':1})],'Odszukaj kod 101, wprowadź go na klawiaturze kasy, naciśnij PLU, następnie SUMA i wybierz kartę.','Każda sprzedaż kończy się zarejestrowaniem transakcji i wydaniem paragonu.'),
+L('Pierwszy paragon','Dzień dobry! Poproszę jeden chleb pszenny. Płacę kartą.',[S({'101':1})],'Odszukaj kod 101. Wpisz 1, 0, 1 i naciśnij żółty PLU, aby zatwierdzić kod towaru. Potem SUMA i Karta. Na telefonie używaj przycisków kasy, nie potrzebujesz Enter.','Każda sprzedaż kończy się zarejestrowaniem transakcji i wydaniem paragonu.'),
 L('Dwa produkty','Poproszę mleko i masło. Kartą.',[S({'103':1,'104':1})],'Dodaj po jednej sztuce obu produktów.','Na paragonie sprawdź nazwę, ilość i cenę.'),
 L('Trzy bułki','Poproszę trzy kajzerki. Kartą.',[S({'102':3})],'Wpisz kod 102 i naciśnij PLU trzy razy (za każdym razem wpisując kod). Możesz również wybrać pozycję, wpisać 3 i nacisnąć ILOŚĆ.','Identyczne produkty można połączyć w jednej pozycji.'),
 L('Kod PLU','Proszę sprzedać jogurt naturalny przez wpisanie kodu PLU 105. Płatność kartą.',[S({'105':1},'card',{need:['plu']})],'Wpisz 105 na klawiaturze kasy i naciśnij PLU.','PLU identyfikuje produkt w bazie kasy.'),
