@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (1.9)
+# KASA LAB — Akademia Kasjera (2.0)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -94,3 +94,8 @@ Hasło minimum 10 znaków. Zalecane długie losowe hasło. Po 5 nieudanych prób
 - Odmowa karty: klient reaguje dopiero po komunikacie terminala.
 - Odczyty wagi, informacje o rabatach, oznaczenia opakowań i dokumenty podane w kontekście.
 - Korekty po fiskalizacji: rozliczenie błędnej płatności wykonuje kierownik przed ponowną sprzedażą.
+
+## 2.0 — MENU kasy
+- MENU na klawiaturze kasy, operacje wybierane strzałkami, zatwierdzane SUMA, powrót C.
+- Na telefonie wszystkie etapy zaczynają się w widoku kasy.
+- Zachowano skróty w panelu paragonu i operacji oraz postępy.
