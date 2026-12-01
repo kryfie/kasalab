@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (1.6)
+# KASA LAB — Akademia Kasjera (1.7)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -68,7 +68,7 @@ Stosuj aktualne przepisy, instrukcje urządzenia i procedury pracodawcy.
 - https://www.gov.pl/web/klimat/system-kaucyjny-pytania-i-odpowiedzi
 
 ## 1.4 — Skrzynka autora i prywatność
-- W istniejącym projekcie Pages dodaj **Secret** `ADMIN_PASSWORD` (losowe min. 32 znaki), środowisko Production. Nie używaj hasła FEEDBACK_RATE_SECRET; nie umieszczaj żadnego sekretu w GitHub.
+- W istniejącym projekcie Pages dodaj **Secret** `ADMIN_PASSWORD` (losowe min. 10 znaków), środowisko Production. Nie używaj hasła FEEDBACK_RATE_SECRET; nie umieszczaj żadnego sekretu w GitHub.
 - Wdróż repozytorium i otwórz https://kasalab.pages.dev/admin/. Hasło jest trzymane tylko w pamięci otwartej strony, a API sprawdza je po stronie serwera. Nie ma publicznego odczytu wiadomości.
 - Wymagane są istniejące tabele feedback i feedback_rate. Tabela feedback_read powstaje automatycznie po pierwszym poprawnym logowaniu. Nie trzeba wykonywać nowej migracji.
 - Przed publikacją zweryfikuj dane kontaktowe, podstawę prawną i okres retencji w public/prywatnosc.html, ustawienia analityki/cookies Cloudflare, umowę DPA oraz regionalizację/transfery danych. Formularz kontaktowy jest podanym kanałem kontaktu administratora; można dodać dedykowany e-mail.
@@ -80,3 +80,6 @@ Na telefonie cztery widoki: Kasa, Kody PLU, Paragon i Operacje. Wpisz kod i zatw
 
 ## 1.6 — Płatności
 Gotówkę i gotówkową część płatności mieszanej wprowadza się klawiaturą ekranową. Domyślnie wpisujemy grosze (549 = 5,49 zł), opcjonalnie złote z przecinkiem. Wybór zapisywany lokalnie. Kasa oblicza resztę lub pozostałą część do zapłaty kartą. Tryb nie wpływa na kody PLU, ilości ani masy.
+
+## 1.7 — Logowanie autora
+Hasło minimum 10 znaków. Zalecane długie losowe hasło. Po 5 nieudanych próbach z tego samego adresu IP blokada przez 15 minut. Panel wylogowuje po 30 minutach bezczynności. Tabela admin_attempts powstaje automatycznie, nie wymaga migracji.
