@@ -112,3 +112,11 @@ header{background:#29392e;border-bottom:3px solid #b88d61;box-shadow:none}.brand
  .game .register-workstation{padding-top:5px}
  .game .register-shell{padding-top:7px}
 }
+
+/* 1.6 — money keypad, not a generic web input. */
+.cash-terminal{background:#293c31;color:#f4f8e9;padding:12px 14px;border:3px solid #182a20;border-radius:7px;display:grid;gap:7px;font-family:ui-monospace,Consolas,monospace}
+.cash-line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.73rem;color:#c5d6b7}.cash-line b{font-size:1.24rem;white-space:nowrap;color:#f1f5e8}.cash-diff{border-top:1px solid #7d9473;padding-top:8px}.cash-diff b{color:#c4e5ac}.cash-converted{font-size:.64rem}.cash-converted b{font-size:.95rem}
+.cash-mode{display:grid;gap:5px;font-size:.78rem;color:var(--muted)}.cash-mode>div{display:flex;gap:6px}.cash-mode button{flex:1;font-size:.78rem;padding:8px;min-height:38px}.cash-mode button[aria-pressed=true]{background:#365d48;color:white;border-color:#365d48}
+.cash-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:8px;background:#293b33;border-radius:7px}.cash-keys .register-key{min-height:46px;font-size:1.15rem;box-shadow:0 2px 0 #829297}.cash-keys .register-key:disabled{opacity:.35;cursor:not-allowed}.cash-keys [data-key="0"]{grid-column:span 2}.cash-keys [data-key="00"]{grid-column:span 2}
+@media(max-width:780px){.cash-keys{gap:5px;padding:6px}.cash-keys .register-key{min-height:44px}.cash-terminal{padding:9px}.cash-line b{font-size:1.05rem}.cash-mode button{font-size:.73rem}}
+.cash-converted[hidden]{display:none}

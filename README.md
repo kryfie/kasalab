@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (1.5)
+# KASA LAB — Akademia Kasjera (1.6)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -77,3 +77,6 @@ Stosuj aktualne przepisy, instrukcje urządzenia i procedury pracodawcy.
 
 ## 1.5 — Telefon
 Na telefonie cztery widoki: Kasa, Kody PLU, Paragon i Operacje. Wpisz kod i zatwierdź przyciskiem PLU na ekranie. Klawiatura fizyczna jest opcjonalna. Widok komputera pozostaje trójkolumnowy.
+
+## 1.6 — Płatności
+Gotówkę i gotówkową część płatności mieszanej wprowadza się klawiaturą ekranową. Domyślnie wpisujemy grosze (549 = 5,49 zł), opcjonalnie złote z przecinkiem. Wybór zapisywany lokalnie. Kasa oblicza resztę lub pozostałą część do zapłaty kartą. Tryb nie wpływa na kody PLU, ilości ani masy.
