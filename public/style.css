@@ -120,3 +120,6 @@ header{background:#29392e;border-bottom:3px solid #b88d61;box-shadow:none}.brand
 .cash-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:8px;background:#293b33;border-radius:7px}.cash-keys .register-key{min-height:46px;font-size:1.15rem;box-shadow:0 2px 0 #829297}.cash-keys .register-key:disabled{opacity:.35;cursor:not-allowed}.cash-keys [data-key="0"]{grid-column:span 2}.cash-keys [data-key="00"]{grid-column:span 2}
 @media(max-width:780px){.cash-keys{gap:5px;padding:6px}.cash-keys .register-key{min-height:44px}.cash-terminal{padding:9px}.cash-line b{font-size:1.05rem}.cash-mode button{font-size:.73rem}}
 .cash-converted[hidden]{display:none}
+
+/* Facts from the counter are distinct from a customer’s dialogue. */
+.workplace-note{display:flex;flex-direction:column;gap:4px;margin:9px 0 0;padding:9px 12px;border-left:3px solid #b3986c;background:#f5f0e5;color:#383a32;font-size:.88rem;line-height:1.45;border-radius:4px}.workplace-note b{font-size:.65rem;letter-spacing:.08em;color:#6b604b}.speech .secondary{margin-top:8px}

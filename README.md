@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (1.7)
+# KASA LAB — Akademia Kasjera (1.9)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -83,3 +83,14 @@ Gotówkę i gotówkową część płatności mieszanej wprowadza się klawiatur�
 
 ## 1.7 — Logowanie autora
 Hasło minimum 10 znaków. Zalecane długie losowe hasło. Po 5 nieudanych próbach z tego samego adresu IP blokada przez 15 minut. Panel wylogowuje po 30 minutach bezczynności. Tabela admin_attempts powstaje automatycznie, nie wymaga migracji.
+
+## 1.8 — Kaucje (poziomy 26–27)
+- Naturalny dialog klienta i pytanie po wydaniu paragonu.
+- Rozpoznawanie kaucji za poszczególne opakowania, w tym kartonu bez kaucji.
+- Kaucja nadal naliczana automatycznie; postępy i pozostałe poziomy bez zmian.
+
+## 1.9 — Przegląd wszystkich poziomów
+- Naturalne wypowiedzi klientów; techniczne informacje osobno, jako dane stanowiska.
+- Odmowa karty: klient reaguje dopiero po komunikacie terminala.
+- Odczyty wagi, informacje o rabatach, oznaczenia opakowań i dokumenty podane w kontekście.
+- Korekty po fiskalizacji: rozliczenie błędnej płatności wykonuje kierownik przed ponowną sprzedażą.
