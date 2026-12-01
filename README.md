@@ -1,8 +1,13 @@
-# KASA LAB — Akademia Kasjera (1.2)
+# KASA LAB — Akademia Kasjera (1.4)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
 Formularz kontaktowy służy wyłącznie do przesyłania opinii do autora.
+
+## Postacie i dialogi (1.3)
+- 12 różnych awatarów klientów i kierowników.
+- Rozmówca i dymek zmieniają się zależnie od zadania i etapu.
+- Zachowano mechanikę kasy, postępy i formularz feedbacku.
 
 ## Nowy panel kasy (1.2)
 - Ściągawka PLU jest wyłącznie do odczytu. Kliknięcie towaru nie dodaje go do paragonu.
@@ -61,3 +66,11 @@ Stosuj aktualne przepisy, instrukcje urządzenia i procedury pracodawcy.
 - https://podatki.gov.pl/poradniki-i-informatory/ewidencja-sprzedazy-z-wykorzystaniem-kas-rejestrujacych
 - https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/podstawy-prawne-oraz-kluczowe-terminy/
 - https://www.gov.pl/web/klimat/system-kaucyjny-pytania-i-odpowiedzi
+
+## 1.4 — Skrzynka autora i prywatność
+- W istniejącym projekcie Pages dodaj **Secret** `ADMIN_PASSWORD` (losowe min. 32 znaki), środowisko Production. Nie używaj hasła FEEDBACK_RATE_SECRET; nie umieszczaj żadnego sekretu w GitHub.
+- Wdróż repozytorium i otwórz https://kasalab.pages.dev/admin/. Hasło jest trzymane tylko w pamięci otwartej strony, a API sprawdza je po stronie serwera. Nie ma publicznego odczytu wiadomości.
+- Wymagane są istniejące tabele feedback i feedback_rate. Tabela feedback_read powstaje automatycznie po pierwszym poprawnym logowaniu. Nie trzeba wykonywać nowej migracji.
+- Przed publikacją zweryfikuj dane kontaktowe, podstawę prawną i okres retencji w public/prywatnosc.html, ustawienia analityki/cookies Cloudflare, umowę DPA oraz regionalizację/transfery danych. Formularz kontaktowy jest podanym kanałem kontaktu administratora; można dodać dedykowany e-mail.
+- Włączono czyszczenie rekordów starszych niż 12 miesięcy przy poprawnym zgłoszeniu lub otwarciu skrzynki. Jeśli nikt nie używa formularza ani panelu, czyszczenie nie nastąpi automatycznie. Aby wymusić codzienne sprzątanie: utwórz osobny Cloudflare Worker, wklej maintenance/cleanup.js, powiąż tę samą bazę D1 pod FEEDBACK_DB, dodaj Cron Trigger `0 3 * * *` (UTC). Paczka Pages nie uruchamia tego Workera samodzielnie.
+- Nie zmieniaj domeny ani localStorage. Nie usuwaj istniejącej bazy.

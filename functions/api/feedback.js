@@ -25,6 +25,7 @@ export async function onRequest({request,env}) {
     await env.FEEDBACK_DB.prepare("DELETE FROM feedback_rate WHERE created_at < datetime('now','-1 day')").run();
     const rate=await env.FEEDBACK_DB.prepare("INSERT INTO feedback_rate (key,created_at,count) VALUES (?,datetime('now'),1) ON CONFLICT(key) DO UPDATE SET count=count+1 WHERE count<5 RETURNING count").bind(key).first();
     if(!rate)return respond({ok:false,error:'Limit wiadomości na dziś został osiągnięty. Spróbuj jutro.'},429);
+    await env.FEEDBACK_DB.prepare("DELETE FROM feedback WHERE created_at < datetime('now','-12 months')").run();
     await env.FEEDBACK_DB.prepare('INSERT INTO feedback (name,email,subject,message) VALUES (?,?,?,?)').bind(name||null,email||null,subject,message).run();
     return respond({ok:true});
   }catch{return respond({ok:false,error:'Nie udało się zapisać wiadomości. Spróbuj później.'},503)}
