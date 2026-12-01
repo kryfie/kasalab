@@ -1,0 +1,63 @@
+# KASA LAB — Akademia Kasjera (1.2)
+
+Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
+Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
+Formularz kontaktowy służy wyłącznie do przesyłania opinii do autora.
+
+## Nowy panel kasy (1.2)
+- Ściągawka PLU jest wyłącznie do odczytu. Kliknięcie towaru nie dodaje go do paragonu.
+- Wpisz cyfry na klawiaturze kasy i zatwierdź PLU; pełny kod kreskowy zatwierdź EAN.
+- Dla produktów ważonych: PLU, wpisanie masy w kg, WAGA.
+- Wybierz pozycję na paragonie, wpisz nową ilość lub procent i użyj ILOŚĆ / RABAT.
+- STORNO usuwa wybraną pozycję otwartego paragonu; C i cofnięcie znaku korygują wpis.
+- SUMA uruchamia płatność. Obsługiwane są też klawisze fizyczne, nie wklejanie kodów.
+- Zachowano wszystkie 50 poziomów, 150 gwiazdek, dotychczasowe postępy i feedback.
+- To autorski, ogólny panel edukacyjny, nie kopia konkretnego modelu kasy.
+
+## GitHub
+Rozpakuj ZIP i dodaj całą zawartość do głównego katalogu repozytorium.
+Zachowaj strukturę public/, functions/, migrations/. Repozytorium może być publiczne
+lub prywatne. Nie umieszczaj sekretów w GitHubie.
+
+## Cloudflare Pages
+Workers & Pages → Create application → Pages → Import an existing Git repository.
+Wybierz repozytorium i ustaw:
+- Production branch: main
+- Framework preset: None
+- Build command: puste
+- Build output directory: public
+- Root directory: puste
+
+## Formularz feedbacku – jednorazowa konfiguracja D1
+1. W Cloudflare otwórz Storage & databases → D1 SQL Database. Utwórz bazę kasa-lab-feedback.
+2. Otwórz Console tej bazy i uruchom zawartość migrations/0001_feedback.sql.
+3. W projekcie Pages: Settings → Bindings → Add → D1 database. Variable name: FEEDBACK_DB.
+   Wybierz utworzoną bazę. Ustaw dla Production.
+4. W Settings → Variables and Secrets dodaj sekret FEEDBACK_RATE_SECRET
+   (długi losowy ciąg). Nie zapisuj go w repozytorium.
+5. Wdróż projekt ponownie. Formularz działa dopiero po skonfigurowaniu bazy.
+6. Wyślij próbne zgłoszenie z gry i sprawdź wiadomości w konsoli D1:
+   SELECT id, created_at, name, email, subject, message FROM feedback ORDER BY id DESC;
+
+Formularz waliduje dane, ogranicza liczbę zgłoszeń z jednego adresu do 5 dziennie
+i korzysta z przygotowanych zapytań SQL. Nie przechowuje surowego IP. Wiadomości
+nie są dostępne publicznie i nie są automatycznie wysyłane e-mailem. Autor widzi
+je w konsoli D1. Przed publicznym uruchomieniem uzupełnij informację o prywatności
+o swój kontakt, okres retencji i zasady przetwarzania danych zgodnie z rzeczywistą praktyką.
+Do usuwania starych wiadomości można użyć SQL po ustaleniu okresu retencji.
+
+## Test lokalny
+Otwórz public/index.html. Gra działa bez serwera; formularz wymaga Pages Functions.
+Nie zmieniaj klucza localStorage ani domeny, jeśli chcesz zachować wyniki graczy.
+Wyniki są przypisane do przeglądarki/urządzenia i adresu strony, nie do konta.
+
+## Granice symulacji
+Tryb edukacyjny, nie jest certyfikowaną kasą fiskalną. Fikcyjne ceny, kody i paragony.
+Nie łączy się z CRK ani bankiem. Procedury uproszczone według stanu 01.12.2026.
+Stosuj aktualne przepisy, instrukcje urządzenia i procedury pracodawcy.
+
+## Źródła
+- https://eli.sejm.gov.pl/eli/DU/2025/845/ogl/pol
+- https://podatki.gov.pl/poradniki-i-informatory/ewidencja-sprzedazy-z-wykorzystaniem-kas-rejestrujacych
+- https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/podstawy-prawne-oraz-kluczowe-terminy/
+- https://www.gov.pl/web/klimat/system-kaucyjny-pytania-i-odpowiedzi
