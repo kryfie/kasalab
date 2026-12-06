@@ -140,3 +140,15 @@ header{background:#29392e;border-bottom:3px solid #b88d61;box-shadow:none}.brand
 .operation-context[hidden]{display:none}
 .operation-context{font-size:.8rem;line-height:1.4;padding:6px 0;overflow-wrap:anywhere}
 .register-lcd .menu-selection{white-space:normal;overflow-wrap:anywhere;font-size:clamp(.85rem,2.4vw,1.3rem);line-height:1.25}
+
+/* 2.3: source receipt next to the separate document. */
+.paperwork{max-width:1080px;background:none;border:0;box-shadow:none}
+.paper-layout{display:grid;grid-template-columns:minmax(230px,310px) minmax(0,1fr);gap:22px;align-items:start}
+.paper-document{min-width:0;background:#fffdf6;border:1px solid #c7b9a2;border-radius:4px;box-shadow:0 6px 0 #d9cdb7,0 12px 25px #34261422}
+.original-receipt{position:sticky;top:95px;min-width:0;padding:16px;background:#e8d9bf;border:1px solid #c7b9a2;border-radius:5px}
+.original-receipt>.eyebrow{margin-bottom:10px}
+.original-receipt .printed{box-shadow:0 4px 10px #34261422}
+.receipt-help{font-size:.83rem;line-height:1.5;margin:12px 0 0;color:#504631}
+.paperwork .dialog-body input.auto-date{background:#e8e7e2;color:#64665f;cursor:default;border-color:#d1d0c8}
+#return-date-note{font-size:.75rem;font-weight:400;color:#666b64}
+@media(max-width:780px){.paper-layout{grid-template-columns:1fr;gap:14px}.original-receipt{position:static;padding:12px}.original-receipt .printed{max-width:360px;margin:auto}.receipt-help{max-width:360px;margin:10px auto 0}}

@@ -46,5 +46,13 @@ for(let i=0;i<50;i++){
 }
 assert.equal(sum(LEVELS.map((_,i)=>best(i))),150);
 assert.equal(JSON.parse(localStorage.getItem(KEY))[50],3);
+const receipt37=originalReceipt(LEVELS[36].steps[0]);
+assert(receipt37.includes('R-137')&&receipt37.includes('23%')&&receipt37.includes(money(243)));
+const receipt38=originalReceipt(LEVELS[37].steps[0]);
+assert(receipt38.includes(money(3999))&&receipt38.includes(money(748))&&receipt38.includes('częściowym'));
+assert.equal(vatFor(1500,P['504']),280);
+const receipt39=originalReceipt(LEVELS[38].steps[0]);
+assert(receipt39.includes(money(1498))&&receipt39.includes('2 ×'));
+assert.equal(todayLabel(),new Date().toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric'}));
 console.log('PASS 50 levels, 150 stars, keypad operations, hints and stored progress');
 `,context);

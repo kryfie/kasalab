@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (2.2)
+# KASA LAB — Akademia Kasjera (2.3)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -113,3 +113,9 @@ Hasło minimum 10 znaków. Zalecane długie losowe hasło. Po 5 nieudanych prób
 - Zlikwidowane przyciski skrótów operacji i płatności oraz mobilna zakładka Operacje.
 - Terminal i wydanie paragonu zachowują osobne ekrany szkoleniowe. Ustawienie formatu kwot dotyczy również operacji kasowych.
 - Test silnika: `node maintenance/test-keypad.cjs` (50 poziomów, 150 gwiazdek).
+
+## 2.3 — dowody sprzedaży przy ewidencji
+
+- Poziomy 37–40 mają oryginalny paragon szkoleniowy obok dokumentu (nad nim na telefonie), z datą, nazwą, ilością, ceną, stawką i kwotą VAT.
+- Przy reklamacji częściowej paragon pokazuje pełną pierwotną sprzedaż, a instrukcja wyjaśnia obliczenie VAT od zwrotu.
+- Data zwrotu jest odczytywana z lokalnego zegara przeglądarki, wyświetlana jako wyszarzone pole tylko do odczytu.
