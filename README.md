@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (2.3)
+# KASA LAB — Akademia Kasjera (2.4)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -119,3 +119,8 @@ Hasło minimum 10 znaków. Zalecane długie losowe hasło. Po 5 nieudanych prób
 - Poziomy 37–40 mają oryginalny paragon szkoleniowy obok dokumentu (nad nim na telefonie), z datą, nazwą, ilością, ceną, stawką i kwotą VAT.
 - Przy reklamacji częściowej paragon pokazuje pełną pierwotną sprzedaż, a instrukcja wyjaśnia obliczenie VAT od zwrotu.
 - Data zwrotu jest odczytywana z lokalnego zegara przeglądarki, wyświetlana jako wyszarzone pole tylko do odczytu.
+
+## 2.4 — automatyczny VAT i favicon
+
+- Wszystkie ćwiczenia ewidencji zwrotów, reklamacji i pomyłek automatycznie wyliczają VAT po wybraniu towaru i wpisaniu kwoty brutto.
+- Zaktualizowano podpowiedzi i dodano ikonę karty przeglądarki.

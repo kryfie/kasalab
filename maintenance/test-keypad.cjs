@@ -34,7 +34,7 @@ for(let i=0;i<50;i++){
    assert(payment.authorized);submit();
   }else{
    handleKey('menu');const idx=ops.findIndex(o=>o[0]===s.type);for(let n=0;n<idx;n++)handleKey('next');handleKey('pay');
-   if(s.type==='refund'||s.type==='mistake')submit({receipt:s.receipt,date:s.date,item:s.item,amount:amount(s.amount),vat:amount(vatFor(s.amount,P[s.item])),reason:s.reason||'Błędnie nabita ilość',proof:'on'});
+   if(s.type==='refund'||s.type==='mistake')submit({receipt:s.receipt,date:s.date,item:s.item,amount:amount(s.amount),reason:s.reason||'Błędnie nabita ilość',proof:'on'});
    else {
     assert(operationFlow,current().title);
     while(operationFlow){const o=operationFlow,f=o.fields[o.index];assert(hintSteps().length>0);if(f.kind==='choice'){for(let n=0;n<f.value;n++)handleKey('next')}else type(f.value);handleKey('pay')}
@@ -54,5 +54,13 @@ assert.equal(vatFor(1500,P['504']),280);
 const receipt39=originalReceipt(LEVELS[38].steps[0]);
 assert(receipt39.includes(money(1498))&&receipt39.includes('2 ×'));
 assert.equal(todayLabel(),new Date().toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric'}));
+const fields={'[name="item"]':{value:''},'[name="amount"]':{value:''},'#paperVatRate':{},'#paperVatAmount':{}},listeners={};
+bindPaperTax({querySelector:k=>fields[k],addEventListener:(k,fn)=>listeners[k]=fn});
+assert.equal(fields['#paperVatAmount'].value,'');
+fields['[name="item"]'].value='504';fields['[name="amount"]'].value='15,00';listeners.input();
+assert.equal(fields['#paperVatRate'].value,'23%');assert.equal(fields['#paperVatAmount'].value,'2,80');
+fields['[name="item"]'].value='104';listeners.change();assert.equal(fields['#paperVatRate'].value,'5%');assert.equal(fields['#paperVatAmount'].value,'0,71');
+fields['[name="amount"]'].value='abc';listeners.input();assert.equal(fields['#paperVatAmount'].value,'');
+for(const l of LEVELS)for(const s of l.steps)if(['refund','mistake'].includes(s.type))assert.equal(paperTax(s.item,amount(s.amount)).vat,amount(vatFor(s.amount,P[s.item])));
 console.log('PASS 50 levels, 150 stars, keypad operations, hints and stored progress');
 `,context);
