@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (2.4)
+# KASA LAB — Akademia Kasjera (2.5)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -124,3 +124,7 @@ Hasło minimum 10 znaków. Zalecane długie losowe hasło. Po 5 nieudanych prób
 
 - Wszystkie ćwiczenia ewidencji zwrotów, reklamacji i pomyłek automatycznie wyliczają VAT po wybraniu towaru i wpisaniu kwoty brutto.
 - Zaktualizowano podpowiedzi i dodano ikonę karty przeglądarki.
+
+## 2.5 — jednoznaczna ewidencja pomyłek
+
+- Poziomy 39–40: pełna kwota błędnego paragonu i trzy opisy przyczyny do wyboru, z walidacją właściwego opisu.

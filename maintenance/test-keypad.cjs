@@ -34,7 +34,7 @@ for(let i=0;i<50;i++){
    assert(payment.authorized);submit();
   }else{
    handleKey('menu');const idx=ops.findIndex(o=>o[0]===s.type);for(let n=0;n<idx;n++)handleKey('next');handleKey('pay');
-   if(s.type==='refund'||s.type==='mistake')submit({receipt:s.receipt,date:s.date,item:s.item,amount:amount(s.amount),reason:s.reason||'Błędnie nabita ilość',proof:'on'});
+   if(s.type==='refund'||s.type==='mistake')submit({receipt:s.receipt,date:s.date,item:s.item,amount:amount(s.amount),reason:s.type==='mistake'?String(s.correct):s.reason,proof:'on'});
    else {
     assert(operationFlow,current().title);
     while(operationFlow){const o=operationFlow,f=o.fields[o.index];assert(hintSteps().length>0);if(f.kind==='choice'){for(let n=0;n<f.value;n++)handleKey('next')}else type(f.value);handleKey('pay')}
@@ -62,5 +62,12 @@ assert.equal(fields['#paperVatRate'].value,'23%');assert.equal(fields['#paperVat
 fields['[name="item"]'].value='104';listeners.change();assert.equal(fields['#paperVatRate'].value,'5%');assert.equal(fields['#paperVatAmount'].value,'0,71');
 fields['[name="amount"]'].value='abc';listeners.input();assert.equal(fields['#paperVatAmount'].value,'');
 for(const l of LEVELS)for(const s of l.steps)if(['refund','mistake'].includes(s.type))assert.equal(paperTax(s.item,amount(s.amount)).vat,amount(vatFor(s.amount,P[s.item])));
+for(const idx of [38,39]){
+ start(idx);const s=step();assert.equal(s.options.length,3);assert.equal(new Set(s.options).size,3);
+ opDialog('mistake');const data={receipt:s.receipt,item:s.item,amount:amount(s.amount),reason:String((s.correct+1)%3),proof:'on'};
+ submit(data);assert.equal(stepIndex,0);assert.equal(errors,1);
+ opDialog('mistake');submit({...data,reason:String(s.correct),amount:'1,00'});assert.equal(stepIndex,0);assert.equal(errors,2);
+ opDialog('mistake');submit({...data,reason:String(s.correct)});assert.equal(stepIndex,1);
+}
 console.log('PASS 50 levels, 150 stars, keypad operations, hints and stored progress');
 `,context);

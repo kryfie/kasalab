@@ -155,3 +155,5 @@ header{background:#29392e;border-bottom:3px solid #b88d61;box-shadow:none}.brand
 .paper-tax{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px;background:#f0f3eb;border:1px solid #d5dccd;border-radius:6px}
 .paper-tax small{grid-column:1/-1;color:#526451;font-size:.78rem}
 .paper-tax label{min-width:0}
+.mistake-reason{min-width:0;border:0;padding:0;margin:0;display:grid;gap:8px}
+.mistake-reason legend{font-weight:750;font-size:.86rem;color:#385260;margin-bottom:8px}
