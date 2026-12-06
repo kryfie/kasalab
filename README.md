@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (2.1)
+# KASA LAB — Akademia Kasjera (2.2)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -76,7 +76,7 @@ Stosuj aktualne przepisy, instrukcje urządzenia i procedury pracodawcy.
 - Nie zmieniaj domeny ani localStorage. Nie usuwaj istniejącej bazy.
 
 ## 1.5 — Telefon
-Na telefonie cztery widoki: Kasa, Kody PLU, Paragon i Operacje. Wpisz kod i zatwierdź przyciskiem PLU na ekranie. Klawiatura fizyczna jest opcjonalna. Widok komputera pozostaje trójkolumnowy.
+Na telefonie trzy widoki: Kasa, Kody PLU i Paragon. Operacje znajdują się w MENU kasy. Wpisz kod i zatwierdź przyciskiem PLU na ekranie. Klawiatura fizyczna jest opcjonalna. Widok komputera pozostaje trójkolumnowy.
 
 ## 1.6 — Płatności
 Gotówkę i gotówkową część płatności mieszanej wprowadza się klawiaturą ekranową. Domyślnie wpisujemy grosze (549 = 5,49 zł), opcjonalnie złote z przecinkiem. Wybór zapisywany lokalnie. Kasa oblicza resztę lub pozostałą część do zapłaty kartą. Tryb nie wpływa na kody PLU, ilości ani masy.
@@ -104,3 +104,12 @@ Hasło minimum 10 znaków. Zalecane długie losowe hasło. Po 5 nieudanych prób
 - Wpisz 10 cyfr i naciśnij NIP, albo naciśnij NIP przed wpisywaniem.
 - Poziom 36 ma dodatkowy etap korekty błędnego NIP na otwartym paragonie.
 - Nadal 50 poziomów i 150 gwiazdek; zachowano numerację i postępy.
+
+## 2.2 — praca na kasie i instrukcje krok po kroku
+
+- Podpowiedzi dla poziomów 30–50 rozpisane według bieżącego etapu, z kodami, kwotami, sekwencją klawiszy i objaśnieniem VAT.
+- Wybór płatności, gotówka, operacje zmiany, kaucje, rozliczenie szuflady i raporty obsługiwane klawiaturą urządzenia (SUMA zatwierdza, strzałki wybierają).
+- Zwroty/reklamacje i oczywiste pomyłki po sprzedaży prowadzą do osobnego dokumentu na ladzie, nie zmieniają pamięci fiskalnej.
+- Zlikwidowane przyciski skrótów operacji i płatności oraz mobilna zakładka Operacje.
+- Terminal i wydanie paragonu zachowują osobne ekrany szkoleniowe. Ustawienie formatu kwot dotyczy również operacji kasowych.
+- Test silnika: `node maintenance/test-keypad.cjs` (50 poziomów, 150 gwiazdek).

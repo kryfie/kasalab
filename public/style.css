@@ -126,3 +126,17 @@ header{background:#29392e;border-bottom:3px solid #b88d61;box-shadow:none}.brand
 
 /* Physical function key and LCD menu. */
 .register-key.key-menu{grid-column:1/-1;min-height:36px;font-size:.88rem;letter-spacing:.08em;background:#dcb65d;color:#292b20;box-shadow:0 3px 0 #9c7836}.lcd-digits.menu-selection{font-size:clamp(.95rem,2vw,1.35rem);text-align:left;overflow-wrap:anywhere;letter-spacing:0;line-height:1.2;display:flex;align-items:center}.game .register-key.key-menu{font-size:.85rem}@media(max-width:780px){.game .register-key.key-menu{min-height:40px}.game .lcd-digits.menu-selection{font-size:1.05rem}}
+
+/* 2.2: all operation shortcuts are on the register; records are separate paper documents. */
+.paperwork[hidden]{display:none}
+.paperwork{position:relative;max-width:680px;margin:24px auto 0;background:#fffdf6;border:1px solid #c7b9a2;border-radius:4px;box-shadow:0 6px 0 #d9cdb7,0 12px 25px #34261422;scroll-margin-top:100px}
+.paperwork .paper-head{padding:24px 22px 10px;border-bottom:1px dashed #c7b9a2}
+.paperwork .dialog-body{gap:16px}
+.paperwork .dialog-actions{flex-wrap:wrap}
+.hint-steps{padding-left:1.55em;margin:0;display:grid;gap:10px}
+.hint-steps li{padding-left:3px;line-height:1.5}
+.hint-steps li::marker{font-weight:bold;color:#315b45}
+@media(max-width:780px){.mobile-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.paperwork{scroll-margin-top:125px}}
+.operation-context[hidden]{display:none}
+.operation-context{font-size:.8rem;line-height:1.4;padding:6px 0;overflow-wrap:anywhere}
+.register-lcd .menu-selection{white-space:normal;overflow-wrap:anywhere;font-size:clamp(.85rem,2.4vw,1.3rem);line-height:1.25}
