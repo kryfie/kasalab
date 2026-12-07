@@ -1,4 +1,4 @@
-# KASA LAB — Akademia Kasjera (2.5)
+# KASA LAB — Akademia Kasjera (2.6)
 
 Autor: Krystian Fiedoruk. 50 poziomów, 150 gwiazdek, symulator sprzedaży w PLN.
 Postępy są zapisywane lokalnie (localStorage, klucz kasa-lab-pl-v1).
@@ -128,3 +128,7 @@ Hasło minimum 10 znaków. Zalecane długie losowe hasło. Po 5 nieudanych prób
 ## 2.5 — jednoznaczna ewidencja pomyłek
 
 - Poziomy 39–40: pełna kwota błędnego paragonu i trzy opisy przyczyny do wyboru, z walidacją właściwego opisu.
+
+## 2.6 — potwierdzanie zerowej kwoty
+
+- SUMA akceptuje wyświetlane 0,00 zł bez ponownego wpisywania zera, gdy poprawna kwota wynosi zero (również w egzaminie).

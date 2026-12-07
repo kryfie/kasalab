@@ -8,7 +8,7 @@ let cb=null,title='';
 showModal=(t,b,a,c)=>{title=t;cb=c};showPaperwork=(t,b,a,c)=>{title=t;cb=c};closeModal=()=>{};notify=()=>{};
 const submit=(data={})=>{assert.equal(typeof cb,'function',title);const f=cb;cb=null;f(data)};
 const type=v=>String(v).split('').forEach(k=>handleKey(k));
-const drain=()=>{while(operationFlow){const o=operationFlow,f=o.fields[o.index];assert(hintSteps().length);if(f.kind==='choice'){for(let n=0;n<f.value;n++)handleKey('next')}else type(f.value);handleKey('pay')}};
+const drain=()=>{while(operationFlow){const o=operationFlow,f=o.fields[o.index];assert(hintSteps().length);if(f.kind==='choice'){for(let n=0;n<f.value;n++)handleKey('next')}else if(f.kind!=='money'||f.value!==0)type(f.value);handleKey('pay')}};
 for(let i=0;i<50;i++){
  start(i);
  while(page==='game'){
@@ -37,7 +37,7 @@ for(let i=0;i<50;i++){
    if(s.type==='refund'||s.type==='mistake')submit({receipt:s.receipt,date:s.date,item:s.item,amount:amount(s.amount),reason:s.type==='mistake'?String(s.correct):s.reason,proof:'on'});
    else {
     assert(operationFlow,current().title);
-    while(operationFlow){const o=operationFlow,f=o.fields[o.index];assert(hintSteps().length>0);if(f.kind==='choice'){for(let n=0;n<f.value;n++)handleKey('next')}else type(f.value);handleKey('pay')}
+    while(operationFlow){const o=operationFlow,f=o.fields[o.index];assert(hintSteps().length>0);if(f.kind==='choice'){for(let n=0;n<f.value;n++)handleKey('next')}else if(f.kind!=='money'||f.value!==0)type(f.value);handleKey('pay')}
    }
   }
   assert.equal(errors,0,'level '+(i+1)+' step '+(j+1));assert(page==='result'||stepIndex===j+1);
@@ -68,6 +68,13 @@ for(const idx of [38,39]){
  submit(data);assert.equal(stepIndex,0);assert.equal(errors,1);
  opDialog('mistake');submit({...data,reason:String(s.correct),amount:'1,00'});assert.equal(stepIndex,0);assert.equal(errors,2);
  opDialog('mistake');submit({...data,reason:String(s.correct)});assert.equal(stepIndex,1);
+}
+for(const mode of ['cents','decimal']){
+ start(49);moneyMode=mode;let done=false;
+ operationFlow={title:'Rozliczenie gotówki',fields:[{label:'Wartość różnicy',kind:'money',value:0}],context:'',done:()=>{done=true},index:0,input:'',choice:0};
+ renderKeypad();assert.equal($('#keyBuffer').textContent,'0,00 zł');handleKey('pay');assert(done);assert.equal(errors,0);
+ operationFlow={title:'Rozliczenie gotówki',fields:[{label:'Wartość różnicy',kind:'money',value:100}],context:'',done:()=>{},index:0,input:'',choice:0};
+ handleKey('pay');assert(operationFlow);assert.equal(errors,1);
 }
 console.log('PASS 50 levels, 150 stars, keypad operations, hints and stored progress');
 `,context);

@@ -272,10 +272,10 @@ function renderOperation(){
  const o=operationFlow,f=o.fields[o.index],b=$('#keyBuffer');
  $('#keyMode').textContent=o.title.toUpperCase()+' · '+(o.index+1)+'/'+o.fields.length;
  b.classList?.add('menu-selection');
- b.textContent=f.kind==='choice'?(o.choice+1)+'. '+f.options[o.choice]:f.kind==='money'&&moneyMode==='cents'?money(Number(o.input||0)):o.input||'_';
+ b.textContent=f.kind==='choice'?(o.choice+1)+'. '+f.options[o.choice]:f.kind==='money'?(moneyMode==='cents'?money(Number(o.input||0)):o.input||'0,00 zł'):o.input||'_';
  $('#keyStatus').textContent=f.kind==='choice'?'▲ ▼ WYBIERZ · SUMA OK · C WRÓĆ':'WPISZ '+(f.kind==='money'?(moneyMode==='cents'?'GROSZE':'ZŁOTÓWKI'):'LICZBĘ')+' · SUMA OK';
  $('#keyTotal').textContent=money(total());
- const entered=f.kind==='money'?(moneyMode==='cents'?Number(o.input||0):parseMoney(o.input)):0;const extra=o.title==='Płatność gotówką'&&Number.isFinite(entered)?(entered>=total()?'Reszta '+money(entered-total()):'Brakuje '+money(total()-entered)):o.title==='Płatność mieszana'&&Number.isFinite(entered)?'Kartą '+money(Math.max(0,total()-entered)):'';$('#operationContext').textContent=[f.label,o.context,extra].filter(Boolean).join(' — ');
+ const entered=f.kind==='money'?(moneyMode==='cents'?Number(o.input||0):parseMoney(o.input||'0')):0;const extra=o.title==='Płatność gotówką'&&Number.isFinite(entered)?(entered>=total()?'Reszta '+money(entered-total()):'Brakuje '+money(total()-entered)):o.title==='Płatność mieszana'&&Number.isFinite(entered)?'Kartą '+money(Math.max(0,total()-entered)):'';$('#operationContext').textContent=[f.label,o.context,extra].filter(Boolean).join(' — ');
  $('#operationContext').hidden=false;
 }
 function operationKey(k){
@@ -288,7 +288,7 @@ function operationKey(k){
  else if(f.kind!=='choice'&&/^\d{1,2}$/.test(k)&&o.input.length+k.length<=9)o.input+=k;
  else if(f.kind==='money'&&moneyMode==='decimal'&&k===','&&!o.input.includes(','))o.input=(o.input||'0')+',';
  else if(k==='pay'||k==='PLU'){
-  const v=f.kind==='choice'?o.choice:o.input===''?NaN:f.kind==='money'&&moneyMode==='decimal'?parseMoney(o.input):Number(o.input);
+  const v=f.kind==='choice'?o.choice:o.input===''?(f.kind==='money'?0:NaN):f.kind==='money'&&moneyMode==='decimal'?parseMoney(o.input):Number(o.input);
   if(v!==f.value){wrong('Sprawdź odpowiedź lub kwotę. Skorzystaj z podpowiedzi.');return}
   if(++o.index===o.fields.length){operationFlow=null;o.done();return}
   o.input='';o.choice=0;
